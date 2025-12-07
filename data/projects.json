@@ -1,0 +1,25 @@
+{
+  "projects": [
+    {
+      "id": "todo",
+      "title": "Todo App",
+      "desc": "A small, persistent todo app with localStorage.",
+      "category": "webapp",
+      "demoPath": "demos/todo/index.html"
+    },
+    {
+      "id": "weather",
+      "title": "Weather App",
+      "desc": "A mock weather app showing interactive UI (no external API required).",
+      "category": "webapp",
+      "demoPath": "demos/weather/index.html"
+    },
+    {
+      "id": "calculator",
+      "title": "Calculator",
+      "desc": "A simple calculator demo (open in new tab).",
+      "category": "tool",
+      "demoPath": "demos/calculator/index.html"
+    }
+  ]
+}

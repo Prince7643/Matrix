@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Weather Demo</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#f6f8fb;padding:20px;color:#0f1724}
+    .card{max-width:600px;margin:0 auto;background:white;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    input, button{padding:8px;border-radius:8px;border:1px solid #e6e9f2}
+    .result{margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Weather Demo</h1>
+    <p>Enter a city to get a mock forecast (this demo uses deterministic fake data).</p>
+    <div>
+      <input id="city" placeholder="Enter city (e.g., Delhi)" />
+      <button id="go">Get</button>
+    </div>
+    <div id="result" class="result" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const go = document.getElementById('go');
+    const cityIn = document.getElementById('city');
+    const result = document.getElementById('result');
+
+    function fakeWeatherFor(city) {
+      // deterministic pseudo-random but consistent per city
+      const seed = city.split('').reduce((s,c)=>s + c.charCodeAt(0), 0);
+      const temp = Math.round((seed % 30) + 5);
+      const conditions = ['Sunny','Cloudy','Partly cloudy','Rainy','Windy','Foggy'];
+      const cond = conditions[seed % conditions.length];
+      return { temp, cond, humidity: 40 + (seed % 50) };
+    }
+
+    go.addEventListener('click', ()=>{
+      const city = (cityIn.value || '').trim();
+      if(!city) return alert('Enter a city');
+      const w = fakeWeatherFor(city.toLowerCase());
+      result.innerHTML = `<h2>Weather in ${escapeHtml(city)}</h2>
+        <p><strong>${w.cond}</strong> — ${w.temp}&deg;C</p>
+        <p>Humidity: ${w.humidity}%</p>
+        <p>Data simulated for demo — swap for a real API if you like.</p>`;
+    });
+
+    function escapeHtml(s){return String(s).replace(/[&<>"]/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+  </script>
+</body>
+</html>

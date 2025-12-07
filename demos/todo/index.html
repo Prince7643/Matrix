@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Todo Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:20px;background:#f6f8fb;color:#0f1724}
+    .app{max-width:760px;margin:0 auto}
+    input, button{padding:8px 10px;border-radius:6px;border:1px solid #e6e9f2}
+    .list{margin-top:12px}
+    .item{display:flex;align-items:center;justify-content:space-between;padding:8px;background:white;border-radius:8px;margin-bottom:8px}
+    .item .left{display:flex;gap:8px;align-items:center}
+    .empty{opacity:0.6}
+    .controls{display:flex;gap:8px;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Todo demo">
+    <h1>Todo App Demo</h1>
+    <p>Small todo demo — data persists using localStorage inside iframe.</p>
+
+    <div>
+      <input id="taskInput" placeholder="Add a new task..." />
+      <button id="addBtn">Add</button>
+      <div class="controls">
+        <button id="clearDone">Clear done</button>
+        <button id="clearAll">Clear all</button>
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
+  </div>
+
+  <script>
+    const KEY='todo_demo_v1';
+    const input=document.getElementById('taskInput');
+    const addBtn=document.getElementById('addBtn');
+    const listEl=document.getElementById('list');
+    const clearDone=document.getElementById('clearDone');
+    const clearAll=document.getElementById('clearAll');
+
+    function load(){
+      try{
+        return JSON.parse(localStorage.getItem(KEY) || '[]');
+      }catch(e){return [];}
+    }
+    function save(arr){localStorage.setItem(KEY, JSON.stringify(arr));}
+
+    function render(){
+      const items=load();
+      if(!items.length){
+        listEl.innerHTML='<p class="empty">No tasks yet — add one above.</p>';
+        return;
+      }
+      listEl.innerHTML = items.map((it, idx) => `
+        <div class="item" data-idx="${idx}">
+          <div class="left">
+            <input type="checkbox" ${it.done ? 'checked' : ''} class="chk" />
+            <div>${escapeHtml(it.text)}</div>
+          </div>
+          <div>
+            <button class="del">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      attachHandlers();
+    }
+
+    function attachHandlers(){
+      document.querySelectorAll('.chk').forEach((el,i)=>{
+        el.addEventListener('change', (e)=>{
+          const idx = Number(el.closest('.item').dataset.idx);
+          const items=load();
+          items[idx].done = el.checked;
+          save(items);
+          render();
+        });
+      });
+      document.querySelectorAll('.del').forEach(btn=>{
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.closest('.item').dataset.idx);
+          const items=load();
+          items.splice(idx,1);
+          save(items);
+          render();
+        });
+      });
+    }
+
+    addBtn.addEventListener('click', ()=>{
+      const v=input.value.trim();
+      if(!v) return alert('Enter a task');
+      const items=load();
+      items.push({text:v, done:false});
+      save(items);
+      input.value='';
+      render();
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') addBtn.click();
+    });
+
+    clearDone.addEventListener('click', ()=>{
+      const items=load().filter(i=>!i.done);
+      save(items); render();
+    });
+    clearAll.addEventListener('click', ()=>{
+      if(!confirm('Clear all tasks?')) return;
+      save([]); render();
+    });
+
+    function escapeHtml(s){return String(s).replace(/[&<>"]/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+    render();
+  </script>
+</body>
+</html>

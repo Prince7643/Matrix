@@ -1,0 +1,416 @@
+/* -----------------------------------------------------
+   DESIGN TOKENS
+----------------------------------------------------- */
+:root {
+  --bg: 250 250 252;
+  --surface: 255 255 255;
+  --muted: 100 103 118;
+  --accent: 60 130 246;
+  --accent-2: 88 101 242;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(13, 20, 30, 0.08);
+
+  --fs-hero: clamp(1.8rem, 3.5vw, 2.6rem);
+  --fs-base: 1rem;
+  --ff-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* -----------------------------------------------------
+   GLOBAL RESET & BASE
+----------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-sans);
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  padding-bottom: 4rem;
+}
+
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* -----------------------------------------------------
+   HEADER
+----------------------------------------------------- */
+.site-header {
+  backdrop-filter: saturate(140%) blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(var(--surface), 0.7);
+  border-bottom: 1px solid rgba(var(--text), 0.15);
+}
+
+
+header .header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand .accent {
+  color: rgb(var(--accent));
+}
+
+/* NAVIGATION */
+.primary-nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.primary-nav a {
+  text-decoration: none;
+  color: inherit;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus {
+  background: rgba(var(--accent-2), 0.08);
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+}
+
+.hamburger {
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  display: block;
+  position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+.hamburger::before {
+  top: -7px;
+}
+
+.hamburger::after {
+  bottom: -7px;
+}
+
+/* -----------------------------------------------------
+   HERO
+----------------------------------------------------- */
+.hero {
+  padding: 3rem 0;
+  background: rgb(var(--bg));
+}
+
+.device-mock {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background: rgb(var(--surface));
+}
+
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: var(--fs-hero);
+  margin: 0;
+}
+
+.lead {
+  color: rgba(var(--muted), 0.9);
+  margin-top: 0.5rem;
+}
+
+
+.device-mock img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* -----------------------------------------------------
+   GRID & CARDS
+----------------------------------------------------- */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid.cols-2 {
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.cards-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  background: rgb(var(--surface));
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* -----------------------------------------------------
+   FORMS
+----------------------------------------------------- */
+.form label {
+  display: block;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 20, 30, 0.08);
+  background: transparent;
+}
+
+.form .form-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* -----------------------------------------------------
+   BUTTONS
+----------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent-2)));
+  color: white;
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: rgba(13, 20, 30, 0.06);
+}
+
+.icon-btn {
+  padding: 0.4rem;
+}
+
+/* -----------------------------------------------------
+   MODAL
+----------------------------------------------------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.5);
+  z-index: 60;
+  padding: 1rem;
+}
+
+.modal[aria-hidden="false"] {
+  display: flex;
+}
+
+.modal-content {
+  background: rgb(var(--surface));
+  padding: 1.25rem;
+  border-radius: 12px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.modal-close {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  background: none;
+  border: 0;
+}
+
+/* -----------------------------------------------------
+   FOOTER
+----------------------------------------------------- */
+.site-footer {
+  padding: 2rem 0;
+  margin-top: 3rem;
+  border-top: 1px solid rgba(13, 20, 30, 0.04);
+}
+
+.muted {
+  color: rgba(13, 20, 30, 0.45);
+}
+
+/* -----------------------------------------------------
+   MISC UTILITIES
+----------------------------------------------------- */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(var(--accent), 0.08);
+  font-size: 0.85rem;
+}
+
+:focus {
+  outline: 2px solid rgba(var(--accent), 0.25);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -----------------------------------------------------
+   PROJECT PREVIEW
+----------------------------------------------------- */
+.project-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.project-controls select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 20, 30, 0.06);
+  background: transparent;
+}
+
+.project-preview {
+  display: none;
+  margin-top: 1rem;
+  border-radius: 12px;
+  background: rgb(var(--surface));
+  box-shadow: var(--shadow);
+  padding: 0.5rem;
+}
+
+.project-preview[aria-hidden="false"] {
+  display: block;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(13, 20, 30, 0.04);
+}
+
+.preview-body {
+  padding: 0.75rem;
+}
+
+.preview-body iframe {
+  width: 100%;
+  height: 70vh;
+  border-radius: 8px;
+  border: 1px solid rgba(13, 20, 30, 0.06);
+  background: white;
+}
+
+/* -----------------------------------------------------
+   RESPONSIVE
+----------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    background: rgb(var(--surface));
+    display: none;
+    padding: 1rem;
+  }
+
+  .primary-nav[open] {
+    display: block;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid.cols-3,
+  .grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+}

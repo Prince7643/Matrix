@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Demo</title>
+
+  <style>
+    :root {
+      --bg: 250 250 252;
+      --surface: 255 255 255;
+      --accent: 60 130 246;
+      --radius: 14px;
+      --shadow: 0 6px 18px rgba(13, 20, 30, 0.1);
+      --text: 20 25 33;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: rgb(var(--bg));
+      color: rgb(var(--text));
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .calculator {
+      width: 100%;
+      max-width: 380px;
+      background: rgb(var(--surface));
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .display {
+      width: 100%;
+      height: 70px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+      font-size: 2rem;
+      text-align: right;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .buttons {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    button {
+      padding: 1rem;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: var(--radius);
+      background: rgb(var(--surface));
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .op {
+      background: rgba(var(--accent), 0.12);
+      color: rgb(var(--accent));
+      font-weight: 600;
+    }
+
+    .equal {
+      background: rgb(var(--accent));
+      color: white;
+      grid-column: span 2;
+    }
+
+    @media (max-width: 480px) {
+      .display {
+        font-size: 1.6rem;
+      }
+      button {
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+      <button onclick="clearDisplay()" class="op">C</button>
+      <button onclick="delChar()" class="op">DEL</button>
+      <button onclick="press('%')" class="op">%</button>
+      <button onclick="press('/')" class="op">÷</button>
+
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button onclick="press('*')" class="op">×</button>
+
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button onclick="press('-')" class="op">−</button>
+
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button onclick="press('+')" class="op">+</button>
+
+      <button onclick="press('0')" style="grid-column: span 2;">0</button>
+      <button onclick="press('.')">.</button>
+      <button onclick="calculate()" class="equal">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+
+    function press(value) {
+      if (display.textContent === "0") {
+        display.textContent = value;
+      } else {
+        display.textContent += value;
+      }
+    }
+
+    function clearDisplay() {
+      display.textContent = "0";
+    }
+
+    function delChar() {
+      display.textContent = display.textContent.slice(0, -1) || "0";
+    }
+
+    function calculate() {
+      try {
+        display.textContent = eval(display.textContent.replace("÷", "/").replace("×", "*")) || "0";
+      } catch {
+        display.textContent = "Error";
+      }
+    }
+  </script>
+</body>
+</html>

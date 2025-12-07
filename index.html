@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matrix — Modern Web Project</title>
+  <meta name="description" content="A modern, responsive mini-project template built with HTML, CSS and vanilla JavaScript." />
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">Matrix<span class="accent">.</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Build beautiful, usable UIs — fast.</h1>
+          <p class="lead">A compact, modern front-end starter scaffold using semantic HTML, responsive CSS and interactive vanilla JS — ideal for college projects and portfolio demos.</p>
+
+          <div class="hero-ctas">
+            <a class="btn primary" href="#projects">See projects</a>
+            <button class="btn ghost" id="openDemoModal">Quick demo</button>
+          </div>
+
+          <div class="badge-row">
+            <span class="badge">Responsive</span>
+            <span class="badge">Accessible</span>
+            <span class="badge">Vanilla JS</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="device-mock">
+            <img loading="lazy" src="assets/images/hero-screenshot.svg" alt="App preview screenshot" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container features" id="features">
+      <h2 class="section-title">Features</h2>
+      <div class="grid cols-3">
+        <article class="card">
+          <h3>Responsive layout</h3>
+          <p>Mobile-first grid and utility classes for predictable behavior across devices.</p>
+        </article>
+        <article class="card">
+          <h3>Theme & accessibility</h3>
+          <p>Light/dark themes, high-contrast typography, and focused keyboard support.</p>
+        </article>
+        <article class="card">
+          <h3>Interactive JS</h3>
+          <p>Modal, form validation with friendly messages, demo preview and localStorage persistence.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="container section" id="projects">
+      <div class="section-head">
+        <h2 class="section-title">Projects & demos</h2>
+
+        <!-- Controls: removed search, only kept select as requested -->
+        <div class="controls project-controls">
+          <label for="projectSelect" class="sr-only">Choose project</label>
+          <select id="projectSelect" aria-label="Select project to preview">
+            <option value="">Select a project...</option>
+            <!-- options populated by JS -->
+          </select>
+
+          <button id="previewBtn" class="btn ghost" aria-disabled="true">Preview</button>
+          <button id="openBtn" class="btn" aria-disabled="true">Open</button>
+        </div>
+      </div>
+
+      <!-- Project cards (summary) -->
+      <div id="projectsGrid" class="grid cards-grid" aria-live="polite">
+        <!-- JS populates project cards from data/projects.json -->
+      </div>
+
+      <!-- Inline preview area -->
+      <div id="projectPreview" class="project-preview" aria-hidden="true">
+        <div class="preview-header">
+          <h3 id="previewTitle">Project preview</h3>
+          <button id="closePreview" class="btn ghost" title="Close preview">Close</button>
+        </div>
+        <div class="preview-body">
+          <iframe id="previewFrame" src="" title="Project demo preview" frameborder="0" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="container section" id="contact">
+      <h2 class="section-title">Get in touch</h2>
+      <form id="contactForm" class="form grid cols-2" novalidate>
+        <label>
+          <span>Name</span>
+          <input id="contactName" type="text" name="name" required minlength="2" />
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input id="contactEmail" type="email" name="email" required />
+        </label>
+
+        <label class="full">
+          <span>Message</span>
+          <textarea id="contactMessage" name="message" rows="5" required minlength="10"></textarea>
+        </label>
+
+        <div class="form-actions full">
+          <button class="btn primary" type="submit">Send message</button>
+          <button class="btn ghost" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Matrix — Built with ❤️ for learning and portfolios.</p>
+      <p class="muted">Made with semantic HTML, accessible components and plain JS.</p>
+    </div>
+  </footer>
+
+  <!-- Demo modal (kept for quick demo) -->
+  <div id="demoModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="demoTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeDemoModal" aria-label="Close demo">✕</button>
+      <h3 id="demoTitle">Quick demo</h3>
+      <p>This demo shows client-side interactivity (theme and preview). Use the controls to try it out.</p>
+      <div class="modal-actions">
+        <button class="btn primary" id="demoOK">Nice!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
